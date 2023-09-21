@@ -52,7 +52,7 @@ const remove = (index) => {
 .notes-add{
   cursor: pointer;
   position: relative;
-  width: 250px;
+  width: 280px;
   padding: 10px;
   text-align: center;
   line-height: 20px;
@@ -60,7 +60,7 @@ const remove = (index) => {
 }
 .note{
   position: relative;
-  width: 250px;
+  width: 280px;
   padding: 20px;
   text-align: center;
 }

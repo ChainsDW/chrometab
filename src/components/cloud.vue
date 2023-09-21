@@ -63,13 +63,13 @@ const saveLocation = () => {
   border-radius: 5px;
 }
 .time{
-  width: 250px;
+  width: 280px;
   padding: 20px;
   text-align: center;
 }
 .cloud{
   position: relative;
-  width: 250px;
+  width: 280px;
   padding: 20px;
 }
 .setting{

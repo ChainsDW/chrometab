@@ -36,7 +36,7 @@ getRandomQuote()
 }
 .quotes{
   position: relative;
-  width: 250px;
+  width: 280px;
   padding: 20px;
   font-size: 10px;
   font-style: italic;
