@@ -8,10 +8,11 @@
           <Col :span="6">
             <Left></Left>
           </Col>
-          <Col :span="12">
+          <Col :span="10">
             <Home></Home>
           </Col>
-          <Col :span="6">
+          <Col :span="8">
+            <Right></Right>
           </Col>
         </Row>
       </LayoutContent>
@@ -34,6 +35,7 @@ import { defineComponent, ref } from 'vue';
 import type { CSSProperties } from 'vue';
 import Home from './components/Home.vue';
 import Left from './components/left.vue';
+import Right from './components/right.vue';
 import {Layout, LayoutHeader, LayoutContent,Row, Col, Button} from "ant-design-vue"
 import {DeliveredProcedureOutlined} from "@ant-design/icons-vue"
 // import Video1 from "./assets/bing.png"
@@ -48,6 +50,7 @@ export default defineComponent({
     Row,
     Col,
     Left,
+    Right,
     Button,
     DeliveredProcedureOutlined
   },
@@ -99,6 +102,14 @@ export default defineComponent({
   display: flex;
   justify-content: space-between;
   flex-direction: column;
+}
+.ant-layout-content{
+  position: absolute;
+  top: 64px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow-y: scroll;
 }
 /*.wallpaper{*/
 /*  background-image: url("https://api.yimian.xyz/img?type=wallpaper");*/

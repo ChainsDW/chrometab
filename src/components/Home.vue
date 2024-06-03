@@ -19,10 +19,10 @@
               @change="searchHandle"
               @select="onSelect"
           >
-            <template #option="{ value: val }">
-              <div v-html="val"></div>
+            <template #option="{ value: val, history: hh }">
+              <div :style="hh?{color: 'blue'}: {}" v-html="val"></div>
             </template>
-            <InputSearch size="large" @search="submit" :placeholder="engine">
+            <InputSearch size="large" @focus="handfocus" @search="submit" :placeholder="engine">
             </InputSearch>
           </AutoComplete>
         </InputGroup>
@@ -85,28 +85,55 @@ if (_engine) {
 const search = ref("")
 watch(engine, () => {
   localStorage.setItem("SUK_TAB_ENGINE", engine.value)
+  history.value = []
 })
-const options = ref<{ value: string }[]>([])
+
+const history = ref<string[]>([])
+let _history = localStorage.getItem("SUK_TAB_HISTORY")
+if (_history) {
+  history.value = _history.split(",")
+}
+
+const options = ref<{ value: string; history: boolean }[]>([])
 const searchHandle = () => {
-  axios.get(`https://www.google.com/complete/search?client=chrome&q=${search.value}`).then(res => {
-    options.value = [{value: search.value}].concat(res.data[1].map(item => {
-      return {value: item}
+  axios.get(`https://www.baidu.com/sugrec?pre=1&p=3&ie=utf-8&json=1&prod=pc&from=pc_web&wd=${search.value}`).then(res => {
+    options.value = [{value: search.value}].concat(res.data['g'].map(item => {
+      return {value: item['q'], history: false}
     }))
+    let hist = history.value.filter(item => {
+      return item.indexOf(search.value) > -1
+    })
+    if (hist.length > 0) {
+      for(let item of hist){
+        options.value.unshift({value: item, history: true})
+      }
+    }
   })
 }
 const onSelect = (v: string) => {
   let k = document.createElement("span")
   k.innerHTML = v
   search.value = k.innerText
-  submit()
 }
 const submit = () => {
+  if (!history.value.some(item => {item === search.value})) {
+    history.value.unshift(search.value)
+  }
+  if (history.value.length > 15) {
+    history.value = history.value.slice(0, 15)
+  }
+  localStorage.setItem("SUK_TAB_HISTORY", history.value.join(","))
   if (engine.value == "Google Search") {
     window.location.href = `https://www.google.com/search?q=${search.value}`
   } else {
     window.location.href = `https://cn.bing.com/search?q=${search.value}`
   }
 
+}
+const handfocus = () => {
+  if (!search.value) {
+    options.value = history.value.map(item => {return {value: item, history: true}})
+  }
 }
 
 const activeBookMark = ref()
