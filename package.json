@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build"
+    "build": "vue-cli-service build",
+    "pack": "vue-cli-service build && node scripts/package.mjs"
   },
   "dependencies": {
     "ant-design-vue": "4.x",

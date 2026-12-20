@@ -2,6 +2,9 @@
 node_modules
 /dist
 *.mp4
+# Chrome 加载带 declarativeNetRequest 规则的非打包扩展时自动生成
+_metadata
+/release
 
 
 # local env files

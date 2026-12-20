@@ -1,5 +1,5 @@
 <template>
-  <Space direction="vertical">
+  <Space direction="vertical" style="width: 100%">
     <div v-for="(note, index) of notes" class="glass note" @mouseenter="deleteButtonShow[index] = true" @mouseleave="deleteButtonShow[index] = false">
       <div class="setting" v-show="deleteButtonShow[index]">
         <Button type="text" style="color: #c6c6c6" shape="circle" @click="remove(index)">
@@ -52,16 +52,18 @@ const remove = (index) => {
 .notes-add{
   cursor: pointer;
   position: relative;
-  width: 280px;
+  width: 100%;
   padding: 10px;
+  box-sizing: border-box;
   text-align: center;
   line-height: 20px;
   font-size: 14px;
 }
 .note{
   position: relative;
-  width: 280px;
+  width: 100%;
   padding: 20px;
+  box-sizing: border-box;
   text-align: center;
 }
 .setting{

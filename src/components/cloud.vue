@@ -7,7 +7,7 @@
         </template>
       </Button>
     </div>
-    <iframe v-if="!cloudSettingShow" width="300" scrolling="no" height="60" frameborder="0" allowtransparency="true" :src="`https://i.tianqi.com?c=code&id=79&color=%23FFFFFF&icon=1&py=${location}&site=12`"></iframe>
+    <iframe v-if="!cloudSettingShow" style="width: 100%; height: 60px" scrolling="no" frameborder="0" allowtransparency="true" :src="`https://i.tianqi.com?c=code&id=79&color=%23FFFFFF&icon=1&py=${location}&site=12`"></iframe>
     <div v-else>
       <AutoComplete v-model:value="locationtmp" :options="options" style="width: 200px" placeholder="Select Location" @search="onSelect"></AutoComplete>
       <div style="text-align: center;margin-top: 8px">
@@ -69,8 +69,10 @@ const saveLocation = () => {
 }
 .cloud{
   position: relative;
-  width: 280px;
-  padding: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 16px;
+  box-sizing: border-box;
 }
 .setting{
   position: absolute;

@@ -36,10 +36,13 @@ getRandomQuote()
 }
 .quotes{
   position: relative;
-  width: 280px;
-  padding: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 14px;
+  box-sizing: border-box;
   font-size: 10px;
   font-style: italic;
+  overflow-y: auto;
 }
 .next-quote{
   position: absolute;
