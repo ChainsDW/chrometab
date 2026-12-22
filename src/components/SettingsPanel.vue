@@ -106,6 +106,7 @@
       </div>
 
       <div class="settings-footer">
+        <a class="feedback-link" href="mailto:wuyidi1992@gmail.com?subject=Suk%20Tab%20需求与反馈">需求与反馈：wuyidi1992@gmail.com</a>
         <Button size="small" @click="resetAll">恢复默认设置</Button>
       </div>
     </div>
@@ -369,6 +370,16 @@ const resetAll = () => {
 .settings-footer{
   margin-top: 16px;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+}
+.feedback-link{
+  font-size: 12px;
+  color: #888;
+  text-decoration: none;
+}
+.feedback-link:hover{
+  color: #1677ff;
+  text-decoration: underline;
 }
 </style>
