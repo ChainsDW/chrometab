@@ -32,7 +32,7 @@ export const NEWS_SOURCES: NewsSource[] = [
   {key: "theverge", name: "The Verge"}
 ]
 
-const CACHE_PREFIX = "SUK_TAB_NEWS_CACHE_V3_"
+const CACHE_PREFIX = "SUK_TAB_NEWS_CACHE_V4_"
 const CACHE_TTL = 10 * 60 * 1000
 
 export interface NewsCache {
@@ -56,7 +56,7 @@ const formatNumber = (value?: number | string) => {
 
 // 知乎网页版热榜（旧接口 /hot-lists/total 现在返回 401）
 const fetchZhihu = async (): Promise<NewsItem[]> => {
-  const res = await axios.get("https://www.zhihu.com/api/v3/feed/topstory/hot-list-web?limit=10&desktop=true", {
+  const res = await axios.get("https://www.zhihu.com/api/v3/feed/topstory/hot-list-web?limit=50&desktop=true", {
     headers: {Accept: "application/json"}
   })
   const list = res.data && res.data.data ? res.data.data : []

@@ -1,6 +1,6 @@
 # Suk Tab — Chrome Web Store 提交清单
 
-- 上传包：`release/suk-tab-v1.1.zip`（`npm run pack` 生成）
+- 上传包：`release/suk-tab-v1.2.zip`（`npm run pack` 生成）
 - 商店素材：`store-assets/icon-128.png`、`store-assets/screenshot-1-1280x800.jpg`、`store-assets/screenshot-2-1280x800.jpg`、`store-assets/promo-440x280.jpg`
 - 隐私政策：https://chainsdw.github.io/chrometab/privacy.html
 
@@ -71,7 +71,7 @@ Suk Tab 是一款高颜值、可自由定制的 Chrome 新标签页扩展。打�
 
 - [ ] 用 `npm run pack` 重新生成 zip，确认版本号已递增
 - [ ] 在 Chrome 加载 `release/suk-tab/` 验证新标签页各组件正常
-- [ ] 上传 `release/suk-tab-v1.1.zip`
+- [ ] 上传 `release/suk-tab-v1.2.zip`
 - [ ] 上传截图与宣传图
 - [ ] 填写隐私政策 URL、权限理由与数据披露
 - [ ] 提交审核
